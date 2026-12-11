@@ -15,7 +15,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#4CAF2F",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#2e7d32" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f140e" },
+  ],
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -24,7 +27,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id" suppressHydrationWarning>
-      <body className={`${inter.variable} ${outfit.variable} font-sans`}>
+      <body className={`${inter.variable} ${outfit.variable} font-sans bg-[#f7f9f2] dark:bg-[#0f140e] text-zinc-900 dark:text-zinc-100 antialiased`}>
         <Providers>{children}</Providers>
       </body>
     </html>

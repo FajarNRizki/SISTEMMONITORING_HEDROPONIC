@@ -1,37 +1,33 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useRouter, usePathname } from "next/navigation";
+import { useState } from "react";
 import BottomNav from "@/components/layout/BottomNav";
 import Header from "@/components/layout/Header";
 import SideMenu from "@/components/layout/SideMenu";
+import DesktopSidebar from "@/components/layout/DesktopSidebar";
+import { useAuthRole } from "@/context/AuthRoleContext";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const router = useRouter();
-  const pathname = usePathname();
   const [sideOpen, setSideOpen] = useState(false);
-  const [user, setUser] = useState<{ name: string; email: string } | null>(null);
-
-  useEffect(() => {
-    const stored = localStorage.getItem("hydrosmart_user");
-    if (!stored) { router.replace("/login"); return; }
-    setUser(JSON.parse(stored));
-  }, [router]);
-
-  if (!user) return (
-    <div className="fixed inset-0 flex items-center justify-center" style={{ background: "#FAFAE6" }}>
-      <div className="w-8 h-8 border-3 border-green-300 border-t-green-600 rounded-full animate-spin" />
-    </div>
-  );
+  const { user } = useAuthRole();
 
   return (
-    <div className="min-h-dvh" style={{ background: "var(--bg-primary)" }}>
-      <Header onMenuOpen={() => setSideOpen(true)} />
-      <SideMenu open={sideOpen} onClose={() => setSideOpen(false)} user={user} />
-      <main className="pb-20 pt-16">
-        {children}
-      </main>
-      <BottomNav />
+    <div className="min-h-dvh bg-[#f7f9f2] dark:bg-[#0f140e] flex flex-col md:flex-row text-zinc-900 dark:text-zinc-100">
+      {/* Desktop Persistent Sidebar (hidden on mobile, visible md+) */}
+      <DesktopSidebar />
+
+      {/* Main Content Area (offset left on desktop by sidebar width) */}
+      <div className="flex-1 md:pl-60 lg:pl-64 flex flex-col min-h-dvh w-full">
+        <Header onMenuOpen={() => setSideOpen(true)} />
+        <SideMenu open={sideOpen} onClose={() => setSideOpen(false)} user={user} />
+        
+        <main className="flex-1 pb-20 md:pb-8 pt-14 w-full overflow-x-hidden">
+          {children}
+        </main>
+
+        {/* Mobile Floating Bottom Nav (flex on mobile, hidden md+) */}
+        <BottomNav />
+      </div>
     </div>
   );
 }

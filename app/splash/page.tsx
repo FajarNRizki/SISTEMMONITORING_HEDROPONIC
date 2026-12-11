@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import { Leaf } from "lucide-react";
 
 export default function SplashPage() {
   const router = useRouter();
@@ -41,15 +42,19 @@ export default function SplashPage() {
       <div className="absolute bottom-0 left-0 w-96 h-96 rounded-full opacity-10"
         style={{ background: "radial-gradient(circle, #82E0AA, transparent)", transform: "translate(-40%, 40%)" }} />
       
-      {/* Floating leaves decoration */}
+      {/* Floating orbs decoration */}
       {[...Array(6)].map((_, i) => (
         <motion.div key={i}
-          className="absolute text-3xl opacity-20 select-none"
-          initial={{ y: "110vh", x: `${15 + i * 14}vw`, rotate: 0 }}
+          className="absolute rounded-full opacity-15"
+          style={{
+            width: 8 + (i % 3) * 4,
+            height: 8 + (i % 3) * 4,
+            background: "#82E0AA",
+            left: `${15 + i * 14}vw`,
+          }}
+          initial={{ y: "110vh", rotate: 0 }}
           animate={{ y: "-10vh", rotate: 360 }}
-          transition={{ duration: 6 + i, repeat: Infinity, delay: i * 0.8, ease: "linear" }}>
-          🌿
-        </motion.div>
+          transition={{ duration: 6 + i, repeat: Infinity, delay: i * 0.8, ease: "linear" }} />
       ))}
 
       {/* Logo */}
@@ -64,7 +69,7 @@ export default function SplashPage() {
           style={{ background: "linear-gradient(135deg, #4CAF2F, #1f5c23)", boxShadow: "0 8px 40px rgba(76,175,47,0.5)" }}
           animate={{ boxShadow: ["0 8px 40px rgba(76,175,47,0.4)", "0 8px 60px rgba(76,175,47,0.8)", "0 8px 40px rgba(76,175,47,0.4)"] }}
           transition={{ duration: 2, repeat: Infinity }}>
-          <span className="text-6xl select-none" role="img" aria-label="leaf">🌱</span>
+          <Leaf className="w-14 h-14 text-white" />
           
           {/* Ring effect */}
           <motion.div className="absolute inset-0 rounded-3xl border-2 border-green-400/40"
